@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dev2x Labs</title>
+<meta name="claude:search" content="Company website for Dev2x Labs, a software studio in Sri Lanka. Visitors scroll through a glowing 3D model of a software system that opens layer by layer, hear a spoken introduction with music that moves the bars, ask a chat assistant questions, then send an enquiry by email or WhatsApp. Black and neon lime. Also known as a 3D landing page, agency site or interactive scroll story.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dev2x Labs builds custom software, websites and business systems in Sri Lanka.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--k:#070a07;--p:#0e140e;--p2:#151d15;--ln:#263326;--w:#fff;--soft:#b4c0b3;--l:#c8ff4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px);position:relative}
+.in{max-width:1200px;margin:auto;position:relative}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance;max-width:20ch}
+h3{font-size:19px;line-height:1.3}
+.lead{color:var(--soft);font-size:17px;max-width:56ch;margin-top:16px}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--l)}.logo span{font-weight:400}
+.btn,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn{border:0;background:var(--l);color:#0a0f06;box-shadow:0 0 28px #c8ff4d55}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 44px #c8ff4d99}
+.ghost{border:1.5px solid #c8ff4d88;background:#c8ff4d0d;color:var(--w)}
+.ghost:hover{background:#c8ff4d22}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:14px;z-index:9;padding:0 max(3vw,12px);height:0}
+header .in{display:flex;align-items:center;gap:28px;height:68px;padding:0 12px 0 24px;border:1px solid var(--ln);border-radius:99px;background:#0b110bf2;box-shadow:0 12px 40px #000a}
+header .logo{margin-right:auto}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;font-size:15px;padding:10px 0;color:var(--soft)}
+header nav a:hover{color:var(--l)}
+header .btn{min-height:46px;padding:0 20px;font-size:15px}
+.snd{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid #c8ff4d66;border-radius:99px;background:none;font-size:14px;white-space:nowrap}
+.snd i{display:flex;align-items:center;gap:3px;height:18px}.snd i b{width:3px;height:5px;border-radius:2px;background:var(--l)}
+.snd[aria-pressed=true]{background:#c8ff4d1f}.snd[aria-pressed=true] i b{animation:eq .7s ease-in-out infinite alternate}
+.snd i b:nth-child(2){animation-delay:-.3s!important}.snd i b:nth-child(3){animation-delay:-.5s!important}.snd i b:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{to{height:18px}}
+header .in{gap:16px}header nav{margin-right:10px}
+@media(max-width:1040px){header nav{display:none}}
+@media(max-width:560px){#sndt{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.snd{padding:0 14px}}
+@media(max-width:420px){header .in{padding-left:18px}header .btn{padding:0 15px;font-size:14px}.logo{font-size:20px}}
+</style>
+<header><div class="in">
+  <a class="logo" href="#top" aria-label="Dev2x Labs, home">Dev<b>2x_</b><span>Labs</span></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#why">Why a system</a><a href="#work">How we work</a></nav>
+  <button class="snd" id="snd" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button>
+  <a class="btn" href="#contact">Get a quote</a>
+</div></header>
+
+<style>
+#top{position:relative;background:radial-gradient(60% 40% at 78% 14%,#c8ff4d2e,transparent 70%),radial-gradient(50% 30% at 10% 60%,#c8ff4d1a,transparent 70%),radial-gradient(60% 30% at 85% 90%,#c8ff4d26,transparent 70%)}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.on #gl{opacity:1}.on #stack{opacity:0}
+#stack{position:absolute;right:4vw;top:50%;transform:translateY(-46%);width:min(44vw,600px);transition:opacity .4s;overflow:visible}
+#stack text{font:600 18px Sora,sans-serif;fill:#fff}#stack .sub{font-weight:400;font-size:15px;fill:#b4c0b3}
+.ch{position:relative;height:100vh;height:100svh;min-height:600px;padding:90px max(5vw,16px) 0;display:flex;align-items:center}
+.view+.ch{margin-top:-100vh;margin-top:-100svh}
+.ch>div{width:100%;max-width:1200px;margin:auto}
+.ch>div>*{max-width:560px}
+h1 em,.ch h2 em{font-style:normal;color:var(--l);text-shadow:0 0 34px #c8ff4d88}
+.ch h2{font-size:clamp(34px,5vw,62px);max-width:11ch}
+.ch .lead{margin:22px 0 32px;font-size:18px;color:#d3dcd1;max-width:430px}
+#snd2{min-width:190px}
+#cap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;width:max-content;max-width:min(680px,calc(100vw - 28px));padding:13px 24px;border:1px solid #c8ff4d88;border-radius:18px;background:#070a07f2;font-size:clamp(16px,1.700vw,20px);line-height:1.4;font-weight:600;text-align:center;box-shadow:0 0 50px #c8ff4d33}
+#cap[hidden]{display:none}
+.dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots i{width:8px;height:8px;border-radius:9px;background:#5b6a5a;transition:height .3s,background .3s}.dots i.a{height:30px;background:var(--l)}
+.beam{stroke-dasharray:5 11;animation:beam 1.4s linear infinite}
+@keyframes beam{to{stroke-dashoffset:-32}}
+.blink{animation:bl 1.2s steps(2,jump-none) infinite}@keyframes bl{from{opacity:1}to{opacity:.15}}
+@media(max-width:860px){#cap{top:94px;bottom:auto;padding:10px 18px}.ch .lead{max-width:560px}.ch{align-items:flex-end;padding-bottom:36px}.ch>div{margin:0 auto}.ch::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#070a07d9 35%,#070a07d9 78%,transparent)}.ch>div{position:relative}.ch .lead{margin:14px 0 22px;font-size:16.5px}h1{font-size:clamp(34px,9.6vw,54px)}#stack{width:78vw;right:8vw;top:34%}.dots{display:none}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.card,.flow,#work ol,#f{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}@keyframes rise{from{transform:perspective(1100px) translateY(70px) rotateX(14deg)}to{transform:none}}}}
+</style>
+<p id="cap" hidden></p>
+<main>
+<section id="top">
+  <div class="view" id="view"><svg id="stack" viewBox="0 0 620 700" aria-hidden="true"></svg><canvas id="gl" role="img" aria-label="A glowing 3D model of a software system with three floating layers: screens, rules and data"></canvas><div class="dots" id="dots" aria-hidden="true"><i class="a"></i><i></i><i></i><i></i></div></div>
+  <div class="ch"><div><h1>Software that makes your business <em>move faster</em></h1><p class="lead">Dev2x Labs builds custom systems, web apps and websites for businesses in Sri Lanka and abroad.</p><div class="row"><a class="btn" href="#contact">Start a project</a><button class="ghost" id="snd2"><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path id="ico" fill="#c8ff4d" d="M0 0l15 8.500-15 8.500z"/></svg><span id="snd2t">Hear our story</span></button></div></div></div>
+  <div class="ch"><div><h2>Screens your team <em>likes using</em></h2><p class="lead">Bookings, ratings, approvals and reports on clear pages that work on a computer or a phone.</p></div></div>
+  <div class="ch"><div><h2>Rules that <em>catch mistakes</em></h2><p class="lead">Checks, sign-offs and access levels run in the background, so a wrong step stops before it costs you.</p></div></div>
+  <div class="ch"><div><h2>Data that is <em>ready to answer</em></h2><p class="lead">One clean record in SQL Server. Ask for last month's report and it is already there.</p><a class="ghost" href="#services">See what we build</a></div></div>
+</section>
+
+<style>
+.strip{border-block:1px solid var(--ln);background:var(--p);overflow:hidden;padding:20px 0}
+.strip div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.strip span{font:400 17px 'JetBrains Mono',monospace;color:var(--soft);padding-right:56px;white-space:nowrap}
+.strip span::before{content:"_";color:var(--l);font-weight:700;margin-right:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-label="Tools we build with: C#, ASP.NET Web API, ASP.NET Web Forms, Angular, TypeScript, JavaScript, SQL Server, REST APIs, Figma"><div id="mq" aria-hidden="true"></div></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.card{position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:22px;padding:28px;background:radial-gradient(260px circle at var(--x,50%) var(--y,-40%),#c8ff4d24,transparent 70%),var(--p);transition:border-color .25s,transform .25s}
+.card:hover{border-color:#c8ff4d;box-shadow:0 0 50px #c8ff4d2b}
+.card>*{transition:transform .25s}.card:hover>svg{transform:translateY(-4px) scale(1.08)}
+.card svg{width:56px;height:56px;padding:13px;border-radius:16px;background:#c8ff4d17;border:1px solid #c8ff4d44;fill:none;stroke:var(--l);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px;display:block}
+.card p{color:var(--soft);margin-top:10px;font-size:15.5px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="band" id="services"><div class="in">
+  <h2>What we can build for you</h2>
+  <div class="cards" id="cards">
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M7 13V10M12 13V8M17 13v-2"/></svg><h3>Business systems</h3><p>Staff ratings, approvals, bookings and reports in one place. People see only what their role allows.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>Websites</h3><p>Fast company sites that look right on every phone and make it easy to call, visit or order.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Web apps</h3><p>Customer portals and dashboards that open in the browser, with nothing to install.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-5M7.3 13l9.4 5"/></svg><h3>API connections</h3><p>We link the tools you already use, so nobody types the same thing twice.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M12 7.5h5M12 16.5h5"/></svg><h3>Hosting and launch</h3><p>Domain, hosting, SSL and deployment, set up and handed over in your name.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.4 5L3.5 17l3.5 3.5 5.500-5.600a4 4 0 0 0 5-5.400l-2.500 2.500-3-3z"/></svg><h3>Fixes and support</h3><p>Slow reports, old ASP.NET screens, a system whose developer has left. We find it and fix it.</p></div>
+  </div>
+</div></section>
+
+<style>
+#why{background:var(--p);border-block:1px solid var(--ln)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:center;margin-top:52px}
+.flow ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.flow li{position:relative;padding:15px 20px;border-radius:14px;border:1px dashed #6f7a6e;color:var(--soft);min-height:84px;display:flex;flex-direction:column;justify-content:center;font-size:15px}
+.flow li b{color:var(--w);font-size:16.5px}
+.flow ul:last-child li{border:1px solid #c8ff4d77;background:#c8ff4d0f}
+.core{position:relative;display:grid;place-items:center;align-self:stretch}
+.core svg{position:absolute;inset:0;width:100%;height:100%}
+.core svg path{fill:none;stroke:var(--l);stroke-width:2;vector-effect:non-scaling-stroke}
+.chip{position:relative;width:min(150px,48%);aspect-ratio:1;border-radius:28px;background:#070a07;border:2px solid var(--l);display:grid;place-items:center;font:700 clamp(28px,3.600vw,46px) 'JetBrains Mono',monospace;color:var(--l);box-shadow:0 0 60px #c8ff4d66,inset 0 0 30px #c8ff4d22}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.core{min-height:230px}.core svg{display:none}.core::before{content:"";position:absolute;inset:0 50%;border-left:3px dashed var(--l)}.chip{width:120px;font-size:36px}.flow ul{grid-template-columns:1fr 1fr;gap:10px}.flow li{padding:12px 14px;font-size:14px}}
+</style>
+<section class="band" id="why"><div class="in">
+  <h2>From scattered notes to one clear system</h2>
+  <p class="lead">Most teams already have the information. It is just spread across too many places. We bring it together.</p>
+  <div class="flow">
+    <ul><li><b>Paper forms</b>Lost or filled in late</li><li><b>WhatsApp messages</b>Hard to find again</li><li><b>Spreadsheets</b>Five copies, none the same</li><li><b>Phone calls</b>Nobody wrote it down</li></ul>
+    <div class="core"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="wires"></svg><div class="chip" role="img" aria-label="Your new system">2x<span class="blink" style="position:absolute;bottom:22%;width:36%;height:4px;background:var(--l)"></span></div></div>
+    <ul><li><b>One record</b>Everyone sees the same thing</li><li><b>Reports on demand</b>No more monthly rebuild</li><li><b>Checks that stop mistakes</b>Before they cost money</li><li><b>Clear access</b>Private data stays private</li></ul>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--p);border-block:1px solid var(--ln)}
+#work ol{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+#work ol::before{content:"";position:absolute;left:9px;right:12%;top:9px;height:2px;background:linear-gradient(90deg,#c8ff4d33,var(--l))}
+#work li{position:relative;padding:44px 26px 0 0}
+#work li::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--l);box-shadow:0 0 0 7px var(--p),0 0 28px 6px #c8ff4d77}
+#work li p{color:var(--soft);margin-top:8px;font-size:15.5px}
+@media(max-width:800px){#work ol{grid-template-columns:minmax(0,1fr);gap:34px}#work ol::before{left:9px;right:auto;top:9px;bottom:70px;width:2px;height:auto;background:linear-gradient(#c8ff4d33,var(--l))}#work li{padding:0 0 0 46px}}
+</style>
+<section class="band" id="work"><div class="in">
+  <h2>You talk to the developer the whole way</h2>
+  <ol>
+    <li><h3>Talk</h3><p>You explain the problem. We ask questions, then send a written scope and price.</p></li>
+    <li><h3>Design</h3><p>You see the screens before any code is written, and change them while it is cheap.</p></li>
+    <li><h3>Build</h3><p>We build in small parts. You test each one and tell us what to adjust.</p></li>
+    <li><h3>Launch and support</h3><p>We put it live, train your staff and stay reachable when something needs fixing.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#contact{background:radial-gradient(60% 70% at 15% 100%,#c8ff4d24,transparent 70%)}
+#contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:center}
+address{font-style:normal;display:grid;gap:18px;margin-top:34px}
+address span{display:block;color:var(--soft);font-size:14px}
+address a{font-size:19px;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--l);overflow-wrap:anywhere}
+form{display:grid;gap:18px;border:1px solid var(--ln);border-radius:26px;background:var(--p);padding:clamp(20px,3vw,36px)}
+form label{font-weight:600;font-size:15px}
+form input,form textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid #566556;border-radius:14px;background:var(--k);font-weight:400;font-size:16px}
+form input:focus,form textarea:focus{border-color:var(--l)}
+form textarea{min-height:120px;resize:vertical}
+.err{color:#ffb4a6;font-size:14px}.err:empty{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+#f label{display:block}#f label i{font-style:normal;font-weight:400;color:var(--soft)}
+#f .err{display:block;margin-top:6px;font-weight:400}#f .err:empty{display:none}
+#f [aria-invalid=true]{border-color:#ffb4a6}
+.trap{position:absolute!important;left:-9999px;width:1px!important;height:1px}
+#ok{color:var(--soft);font-size:14px}#ok.good,#ok.bad{padding:14px 16px;border-radius:14px;font-size:15px;color:var(--w);border:1px solid var(--l);background:#c8ff4d17}#ok.bad{border-color:#ffb4a6;background:#ffb4a617}
+#send:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--ln);padding:30px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;color:var(--soft);font-size:15px}
+footer .logo{color:var(--w)}
+@media(max-width:820px){#contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="in">
+  <div>
+    <h2>Tell us what slows you down</h2>
+    <p class="lead">A few lines are enough. You will get questions back first, then a clear scope and price.</p>
+    <address>
+      <div><span>WhatsApp and phone</span><a href="https://wa.me/94766995136">+94 76 699 5136</a></div>
+      <div><span>Email</span><a href="mailto:sahanlakshan100@gmail.com">sahanlakshan100@gmail.com</a></div>
+      <div><span>Based in</span>Sri Lanka, working with clients anywhere</div>
+    </address>
+  </div>
+  <form id="f" action="https://formspree.io/f/mnpvwqoj" method="POST" novalidate>
+    <div class="two"><label>Your name<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+    <label>Your email<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></label></div>
+    <div class="two"><label>Phone or WhatsApp <i>(optional)</i><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+    <label>Business <i>(optional)</i><input id="f-biz" name="business" autocomplete="organization"></label></div>
+    <label>What do you need?<textarea id="f-need" name="message" required aria-describedby="e-need" placeholder="For example: we take bookings by phone and lose track of them"></textarea><span class="err" id="e-need"></span></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+    <div class="row"><button class="btn" id="send">Send enquiry</button><a class="ghost" id="wa" href="https://wa.me/94766995136" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+    <div id="ok" role="status">Your enquiry goes to our email through Formspree. WhatsApp opens with the same message ready to send.</div>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><a class="logo" href="#top" aria-label="Dev2x Labs, back to top">Dev<b>2x_</b><span>Labs</span></a><span>Build it. Double it.</span><span>Sri Lanka</span></div></footer>
+
+<script>
+{
+// hero: three isometric layers
+const X=250,U=1.45,P=(x,y,z,o)=>[(X+(x-y)*.866*U).toFixed(1),(o+(x+y)*.5*U-z*U).toFixed(1)].join(),
+poly=(pts,a)=>`<polygon points="${pts.join(' ')}" ${a}/>`,
+box=(x,y,w,d,z,h,o,t,l,r,s='')=>poly([P(x,y+d,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)],`fill="${l}" ${s}`)+poly([P(x+w,y,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x+w,y,z+h,o)],`fill="${r}" ${s}`)+poly([P(x,y,z+h,o),P(x+w,y,z+h,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)],`fill="${t}" ${s}`),
+line=(a,o,w=2,c='#c8ff4d')=>`<polyline points="${a.map(p=>P(p[0],p[1],p[2]??10,o)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,
+slab=(o,t)=>{const e=[[0,0],[150,0],[150,150],[0,150],[0,0]];return box(0,0,150,150,0,10,o,t,'#1c2a16','#121b0f')+line(e,o,9,'#c8ff4d22')+line(e,o,2)+line([[0,150,0],[150,150,0],[150,0,0]],o,1.2,'#c8ff4d88')},
+beams=(a,b)=>[[14,14],[136,14],[14,136],[136,136]].map(([x,y])=>{const p=P(x,y,10,a).split(','),q=P(x,y,10,b).split(',');return `<line class="beam" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#c8ff4d" stroke-width="2"/>`}).join('');
+const cyl=(x,y,o)=>{const[c,d]=P(x,y,10,o).split(',').map(Number);let s='';for(let i=0;i<3;i++){const b=d-i*17;s+=`<path d="M${c-29} ${b-14}v12a29 13 0 0 0 58 0v-12" fill="#2b3d1d" stroke="#c8ff4d" stroke-width="1.5"/><ellipse cx="${c}" cy="${b-14}" rx="29" ry="13" fill="${i==2?'#c8ff4d':'#3b5426'}" stroke="#c8ff4d" stroke-width="1.5"/>`}return s};
+const A=92,B=278,C=464;
+let data=slab(C,'#0f170c')+cyl(42,42,C)+cyl(108,42,C)+cyl(42,108,C)+cyl(108,108,C);
+let logic=slab(B,'#0f170c')+[[[75,45],[75,20],[130,20]],[[45,75],[20,75],[20,20]],[[105,75],[130,75],[130,128]],[[75,105],[75,130],[20,130]],[[60,105],[60,118],[36,118],[36,100]],[[105,60],[118,60],[118,38]]].map(a=>line(a,B,2,'#c8ff4daa')+[a.at(-1)].map(p=>{const q=P(p[0],p[1],10,B).split(',');return `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#c8ff4d"/>`}).join('')).join('')+box(45,45,60,60,10,13,B,'#c8ff4d','#7fa82b','#5f8020');
+{const m=P(75,75,23,B).split(',');logic+=`<g transform="translate(${m}) matrix(.866 .5 -.866 .5 0 0)"><text text-anchor="middle" y="14" style="font:700 40px 'JetBrains Mono',monospace;fill:#0a0f06">2x</text></g>`}
+let ui=slab(A,'#121c0e')+box(10,10,130,18,10,2,A,'#c8ff4d','#7fa82b','#5f8020')
+ +[34,30,52,40,70].map((h,i)=>box(18+i*15,44,9,9,10,h,A,'#e6ffb0','#a5dc33','#6f9a22')).join('')
+ +box(104,40,34,34,10,3,A,'#2b3d1d','#1c2a16','#121b0f','stroke="#c8ff4d" stroke-width="1"')
+ +[0,1,2,3,4,5,6,7,8,9].map(i=>box(14+(i%5)*25,86+(i>4)*26,19,19,10,3,A,[2,6,7].includes(i)?'#c8ff4d':'#2b3d1d','#1c2a16','#121b0f','stroke="#c8ff4d" stroke-width=".8"')).join('');
+{const t=[[108,60],[115,52],[122,57],[133,45]];ui+=line(t.map(p=>[...p,13]),A,2.5)}
+const lab=(o,a,b)=>`<g transform="translate(446 ${o+110})"><path d="M0 0h24" stroke="#c8ff4d" stroke-width="2"/><text x="34" y="1">${a}</text><text class="sub" x="34" y="21">${b}</text></g>`;
+document.getElementById('stack').innerHTML=`<ellipse cx="250" cy="650" rx="190" ry="36" fill="#c8ff4d" opacity=".1"/><g class="fl f3">${data}</g>${beams(C,B)}<g class="fl f2">${logic}</g>${beams(B,A)}<g class="fl">${ui}</g>`+lab(A,'Screens','What you use')+lab(B,'Rules','What it checks')+lab(C,'Data','What it keeps');
+
+// wires into and out of the core
+document.getElementById('wires').innerHTML=[11,37,63,89].map(y=>`<path class="beam" d="M0 ${y}C28 ${y} 22 50 50 50"/><path class="beam" d="M50 50C78 50 72 ${y} 100 ${y}"/>`).join('');
+const tools=['C#','ASP.NET Web API','ASP.NET Web Forms','Angular','TypeScript','JavaScript','SQL Server','REST APIs','Figma'];
+document.getElementById('mq').innerHTML=[...tools,...tools,...tools,...tools].map(t=>`<span>${t}</span>`).join('');
+// light follows the pointer on cards
+document.getElementById('cards').onpointermove=e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')};
+
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// contact: email through Formspree, plus the same message on WhatsApp
+const ENDPOINT='https://formspree.io/f/mnpvwqoj',val=i=>$(i).value.trim();
+const msg=()=>['Hi Dev2x Labs'+(val('f-name')?', this is '+val('f-name'):'')+'.',val('f-biz')&&'Business: '+val('f-biz'),val('f-email')&&'Email: '+val('f-email'),val('f-phone')&&'Phone: '+val('f-phone'),val('f-need')&&'Details: '+val('f-need')].filter(Boolean).join('\n');
+const link=()=>$('wa').href='https://wa.me/94766995136?text='+encodeURIComponent(msg());
+const rules={'f-name':v=>v?'':'Please write your name.','f-email':v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Please write a full email address.','f-need':v=>v?'':'Please write a line about what you need.'};
+const test=ids=>{let first;for(const i of ids){const m=rules[i](val(i));$('e'+i.slice(1)).textContent=m;$(i).setAttribute('aria-invalid',!!m);if(m&&!first)first=$(i)}first?.focus();return !first};
+const status=(t,c='')=>{$('ok').textContent=t;$('ok').className=c};
+$('f').oninput=e=>{link();const r=rules[e.target.id];if(r&&!r(val(e.target.id))){$('e'+e.target.id.slice(1)).textContent='';e.target.removeAttribute('aria-invalid')}};
+$('wa').onclick=e=>{link();if(!test(['f-need']))e.preventDefault()};
+self.sendEnquiry=async d=>{const r=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New enquiry from the Dev2x Labs website',...d})});if(!r.ok)throw new Error(r.status)};
+$('f').onsubmit=async e=>{e.preventDefault();if($('f')._gotcha.value||!test(['f-name','f-email','f-need']))return;
+ const b=$('send');b.disabled=true;b.textContent='Sending';status('');link();
+ try{await sendEnquiry({name:val('f-name'),email:val('f-email'),phone:val('f-phone'),business:val('f-biz'),message:val('f-need'),source:'Contact form'});
+  const again=$('wa').href,n=val('f-name');$('f').reset();$('wa').href=again;$('wa').textContent='Also send on WhatsApp';$('wa').onclick=null;status('Thank you, '+n+'. Your enquiry was sent. For a faster reply, send it on WhatsApp too.','good')}
+ catch{status('The email could not be sent. Please use the WhatsApp button, your message is ready there.','bad')}
+ b.disabled=false;b.textContent='Send enquiry'};
+}
+</script>
+<script src="three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let chapter=0,level=null;
+
+// ---------- sound: made live in the browser, off until asked for ----------
+let ac,master,pad=[],lp,ana,bins,timer,playing=false,step=0;
+const chords=[[110,164.81,220,277.18],[92.5,138.59,220,277.18],[73.42,146.83,220,293.66],[82.41,164.81,207.65,329.63]],
+notes=[440,554.37,659.25,880,987.77,1108.73];
+const pluck=(f,v=.12,d=.5,type='triangle')=>{if(!playing)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(master.echo);g.connect(master);o.start(n);o.stop(n+d+.05)};
+const setChord=()=>{if(ac)pad.forEach((o,i)=>o.frequency.setTargetAtTime(chords[chapter][i>>1],ac.currentTime,.5))};
+const build=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;ana=ac.createAnalyser();ana.fftSize=128;ana.smoothingTimeConstant=.82;bins=new Uint8Array(ana.frequencyBinCount);
+ const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ana);ana.connect(ac.destination);
+ const dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.36;fb.gain.value=.42;wet.gain.value=.5;dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);master.echo=dl;
+ lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.Q.value=2;const pg=ac.createGain();pg.gain.value=.075;lp.connect(pg);pg.connect(master);
+ chords[0].forEach(f=>[-6,6].forEach(c=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start();pad.push(o)}));
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.07;lg.gain.value=300;lfo.connect(lg);lg.connect(lp.frequency);lfo.start()};
+const kick=()=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(120,n);o.frequency.exponentialRampToValueAtTime(42,n+.16);g.gain.setValueAtTime(.34,n);g.gain.exponentialRampToValueAtTime(.0001,n+.32);o.connect(g);g.connect(master);o.start(n);o.stop(n+.35)};
+const tick=()=>{if(step%4===0)kick();if([0,3,6,8,11,14].includes(step%16)){const c=chords[chapter];pluck(c[(step*7)%4]*(step%3?4:2),.06,.7)}if(step%16===12)pluck(notes[(step>>2)%6],.05,1.2,'sine');step++};
+const label=()=>{$('snd').setAttribute('aria-pressed',playing);$('sndt').textContent=playing?'Sound on':'Sound off';$('snd2t').textContent=talking?'Stop':'Hear our story';$('ico').setAttribute('d',talking?'M0 1h5v15H0zM10 1h5v15h-5z':'M0 0l15 8.5-15 8.5z')};
+const toggle=async()=>{try{if(!ac)build();if(!playing){await ac.resume();playing=true;setChord();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.55,ac.currentTime,.5);[0,1,2,3,4].forEach(i=>setTimeout(()=>pluck(notes[i],.1,1.1),i*90));clearInterval(timer);timer=setInterval(tick,190)}
+ else{playing=false;clearInterval(timer);master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.15)}}catch{playing=false;$('sndt').textContent='No sound here'}label()};
+$('snd').onclick=()=>{if(playing&&talking)hush();toggle()};
+document.addEventListener('visibilitychange',()=>{if(ac&&playing)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a,label');if(!b||b.id.startsWith('snd'))return;const i=b.dataset.i;pluck(i?notes[i%6]*(i>15?1:.5):notes[2],.16,.35)});
+document.addEventListener('pointerover',e=>{const c=e.target.closest('.card,.flow li');if(c&&!c.contains(e.relatedTarget))pluck(notes[[...c.parentNode.children].indexOf(c)%6]*.5,.05,.25,'sine')});
+document.addEventListener('input',e=>{if(e.target.type==='range')pluck(220+e.target.value*6,.05,.12,'sine')});
+
+// ---------- spoken introduction ----------
+const cues=[[0.0, 1.93, 0, "Welcome to Dev2x Labs."], [2.43, 4.16, 0, "Build it. Double it."], [4.86, 9.77, 0, "We build business systems, websites and web apps, for companies in Sri Lanka and around the world."], [10.37, 13.01, 1, "You get clear screens that your team will like using."], [13.51, 16.66, 2, "Smart rules that catch mistakes, before they cost you money."], [17.16, 20.34, 3, "And one clean record, so your data is ready when you need it."], [21.04, 24.37, 0, "Tell us what slows you down, and we will build the software to fix it."]];
+let voice=null,voiceBuf=null,t0=0,tour=null,talking=false,run=0;
+const cap=$('cap'),vol=v=>{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,.35)};
+const hush=()=>{run++;talking=false;tour=null;cap.hidden=true;if(voice){try{voice.onended=null;voice.stop()}catch{}voice=null}label()};
+// opened by double-click there is no server, so the same recording comes from welcome.js
+const story=()=>location.protocol!=='file:'?fetch('welcome.mp3').then(r=>r.arrayBuffer()):new Promise((ok,no)=>{const s=document.createElement('script');s.src='welcome.js';s.onload=()=>ok(Uint8Array.from(atob(self.WELCOME),c=>c.charCodeAt(0)).buffer);s.onerror=no;document.head.append(s)});
+const speak=async()=>{if(talking){hush();if(playing)vol(.55);return}
+ if(!playing)await toggle();if(!playing)return;const me=++run;talking=true;label();
+ try{voiceBuf=voiceBuf||await ac.decodeAudioData(await story())}catch{hush();cap.textContent='The recording could not load. Please try again.';cap.hidden=false;setTimeout(()=>{if(!talking)cap.hidden=true},4000);return}
+ if(me!==run)return;scrollTo({top:0,behavior:calm?'auto':'smooth'});vol(.2);
+ voice=ac.createBufferSource();voice.buffer=voiceBuf;const g=ac.createGain();g.gain.value=1.25;voice.connect(g);g.connect(ana);t0=ac.currentTime+.7;voice.start(t0);
+ voice.onended=()=>{hush();if(playing)vol(.55)};
+ const follow=()=>{if(me!==run||!talking)return;const t=ac.currentTime-t0,c=cues.filter(q=>t>=q[0]-.05).pop();if(c){tour=c[2];if(cap.textContent!==c[3])cap.textContent=c[3];cap.hidden=t>c[1]+.55}setTimeout(follow,60)};follow()};
+$('snd2').onclick=speak;
+
+// ---------- cards tilt towards the pointer ----------
+if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.animation='none';c.style.transform=`perspective(800px) rotateX(${-y*9}deg) rotateY(${x*11}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+// ---------- which part of the story is on screen ----------
+const top=$('top'),view=$('view'),cv=$('gl');
+const where=()=>{const r=top.getBoundingClientRect(),n=Math.max(0,Math.min(3,-r.top/(r.height/4)));const c=Math.round(n);if(c!==chapter){chapter=c;[...$('dots').children].forEach((d,i)=>d.classList.toggle('a',i===c));setChord();pluck(notes[c+1],.09,.9)}return n};
+
+// ---------- 3D scene ----------
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'}),scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,120),L=0xc8ff4d;
+scene.fog=new T.FogExp2(0x070a07,.022);
+scene.add(new T.AmbientLight(0xbfd8a8,.55));
+const key=new T.DirectionalLight(0xf4ffe6,.75);key.position.set(6,12,8);scene.add(key);
+const glowL=new T.PointLight(L,.7,16);scene.add(glowL);
+const canvasTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new T.CanvasTexture(c);t.anisotropy=8;const go=()=>{f(x,w,h);t.needsUpdate=true};go();document.fonts?.ready.then(go);return t};
+const halo=canvasTex(128,128,(x,w)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(200,255,77,.9)');g.addColorStop(.35,'rgba(200,255,77,.28)');g.addColorStop(1,'rgba(200,255,77,0)');x.clearRect(0,0,w,w);x.fillStyle=g;x.fillRect(0,0,w,w)});
+const add={transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false};
+const lime=new T.MeshBasicMaterial({color:L}),body=new T.MeshStandardMaterial({color:0x141d12,metalness:.2,roughness:.75}),mid=new T.MeshStandardMaterial({color:0x2b3d1d,metalness:.35,roughness:.45}),lit=new T.MeshStandardMaterial({color:0x8fc22a,emissive:0x2f4a08,roughness:.6});
+const edge=(g,o=1)=>new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:L,transparent:true,opacity:o}));
+const root=new T.Group();scene.add(root);
+const layers=[0,1,2].map(()=>{const g=new T.Group(),b=new T.BoxGeometry(6,.22,6);g.add(new T.Mesh(b,body),edge(b));
+ const h=new T.Mesh(new T.PlaneGeometry(11,11),new T.MeshBasicMaterial({map:halo,opacity:.3,side:T.DoubleSide,...add}));h.rotation.x=-Math.PI/2;h.position.y=-.2;g.add(h);root.add(g);return g});
+const box=(g,w,h,d,x,y,z,m,e)=>{const b=new T.BoxGeometry(w,h,d),o=new T.Mesh(b,m);o.position.set(x,y+h/2+.11,z);if(e){const l=edge(b,e);o.add(l)}g.add(o);return o};
+// screens: bar field that listens to the music, seat tiles, a floating window
+const N=12,M=4,bars=new T.InstancedMesh(new T.BoxGeometry(.3,1,.3),lit,N*M),dm=new T.Object3D();layers[0].add(bars);
+for(let i=0;i<15;i++)box(layers[0],.72,.1,.6,-2.2+(i%5)*.92,0,.75+(i/5|0)*.8,[2,6,7,13].includes(i)?lit:mid,.5);
+const win=canvasTex(1024,640,(x,w,h)=>{x.fillStyle='#0b120a';x.fillRect(0,0,w,h);x.fillStyle='#c8ff4d';x.fillRect(0,0,w,74);x.fillStyle='#0a0f06';x.font="700 40px 'JetBrains Mono',monospace";x.fillText('Dev2x_Labs',34,51);
+ x.strokeStyle='#2f4422';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(50,170+i*62);x.lineTo(640,170+i*62);x.stroke()}
+ const p=[[50,390],[140,340],[230,360],[320,270],[410,290],[500,210],[640,165]];x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle='#c8ff4d';x.lineWidth=9;x.lineJoin='round';x.stroke();x.lineTo(640,418);x.lineTo(50,418);x.fillStyle='#c8ff4d2e';x.fill();
+ [0,1,2].forEach(i=>{x.fillStyle='#1c2a16';x.fillRect(690,130+i*102,284,82);x.fillStyle='#c8ff4d';x.fillRect(712,158+i*102,[190,130,226][i],14);x.fillStyle='#71855f';x.fillRect(712,184+i*102,110,9)});
+ for(let i=0;i<8;i++){x.fillStyle=i===2||i===5?'#c8ff4d':'#1c2a16';x.fillRect(50+i*117,480,98,110)}});
+const panel=new T.Group(),pm=new T.Mesh(new T.PlaneGeometry(4,2.5),new T.MeshBasicMaterial({map:win,side:T.DoubleSide,fog:false})),pg=new T.Mesh(new T.PlaneGeometry(8,6),new T.MeshBasicMaterial({map:halo,opacity:.5,...add}));pg.position.z=-.1;panel.add(pg,pm,edge(new T.BoxGeometry(4,2.5,.08)));panel.position.set(-.2,2.75,-2.3);panel.rotation.y=.12;layers[0].add(panel);
+// rules: chip and circuit with running pulses
+const chipT=canvasTex(512,512,(x,w)=>{x.fillStyle='#c8ff4d';x.fillRect(0,0,w,w);x.fillStyle='#0a0f06';x.font="700 210px 'JetBrains Mono',monospace";x.textAlign='center';x.fillText('2x_',256,320)});
+const chip=box(layers[1],2.3,.55,2.3,0,0,0,[lit,lit,new T.MeshBasicMaterial({map:chipT}),lit,lit,lit]);
+const cg=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:halo,opacity:.6,...add}));cg.rotation.x=-Math.PI/2;cg.scale.set(5.8,5.8,1);cg.position.y=.125;layers[1].add(cg);
+const paths=[];for(let s=0;s<4;s++)for(const[o,k]of[[-.75,-2.3],[0,0],[.75,2.3]]){const p=[[o,1.15],[o,1.75],[k,2.05],[k,2.75]].map(([a,b])=>{const c=[[a,b],[b,-a],[-a,-b],[-b,a]][s];return new T.Vector3(c[0],.14,c[1])});paths.push(p);layers[1].add(new T.Line(new T.BufferGeometry().setFromPoints(p),new T.LineBasicMaterial({color:L,transparent:true,opacity:.65})));const e=new T.Mesh(new T.CylinderGeometry(.13,.13,.1,20),lime);e.position.copy(p[3]);layers[1].add(e)}
+const pulses=paths.map((p,i)=>{const s=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:halo,...add}));s.rotation.x=-Math.PI/2;s.scale.set(.95,.95,1);s.userData={c:new T.CurvePath(),o:i*.37%1};for(let k=0;k<3;k++)s.userData.c.add(new T.LineCurve3(p[k],p[k+1]));layers[1].add(s);return s});
+// data: stacked drums
+const drums=[];for(let i=0;i<9;i++){const g=new T.Group();for(let k=0;k<3;k++){const c=new T.Mesh(new T.CylinderGeometry(.62,.62,.34,36),mid);c.position.y=.3+k*.44;const r=new T.Mesh(new T.TorusGeometry(.63,.022,8,44),lime);r.rotation.x=Math.PI/2;r.position.y=.47+k*.44;g.add(c,r)}const top=new T.Mesh(new T.CircleGeometry(.6,36),lit);top.rotation.x=-Math.PI/2;top.position.y=1.36;g.add(top);g.position.set((i%3-1)*1.9,0,((i/3|0)-1)*1.9);layers[2].add(g);drums.push(g)}
+// sparks around it and streams between layers
+const pts=(n,f,size,op)=>{const g=new T.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set(f(i),i*3);g.setAttribute('position',new T.BufferAttribute(a,3));const p=new T.Points(g,new T.PointsMaterial({map:halo,color:L,size,opacity:op,...add}));scene.add(p);return p};
+const rnd=n=>(Math.random()-.5)*n,sky=pts(700,()=>[rnd(44),rnd(30),rnd(44)],.17,.75),
+stream=pts(220,i=>[[-2.7,2.7][i&1]+rnd(.25),Math.random(),[-2.7,2.7][(i>>1)&1]+rnd(.25)],.26,.95);root.add(stream);
+const seeds=Float32Array.from({length:220},()=>Math.random());
+
+const keys=[{f:-1,d:20.5,h:9.5,a:.72,g:3.1},{f:0,d:13.5,h:6.2,a:.38,g:5.4},{f:1,d:11.5,h:7.6,a:1.12,g:5.4},{f:2,d:12.5,h:6.2,a:1.95,g:5.4}];
+let W=1,H=1,p=where(),mx=0,my=0,sx=0,sy=0,raf=0,seen=true,born=performance.now(),snap=calm;
+const size=()=>{W=view.clientWidth;H=view.clientHeight;if(!W||!H)return;R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(W,H,false);cam.aspect=W/H;const wide=W>860;cam.setViewOffset(W,H,wide?-W*.21:0,wide?0:H*.2,W,H);cam.updateProjectionMatrix();if(!raf)frame(performance.now())};
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const ease=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k,tgt=new T.Vector3();
+const frame=now=>{raf=0;const t=calm?2:now/1000,goal=tour!==null&&scrollY<innerHeight*.5?(where(),tour):where();p=snap?goal:p+(goal-p)*(tour!==null?.035:.09);sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+ const i=Math.min(2,Math.floor(p)),k=ease(p-i),A=keys[i],B=keys[i+1],gap=mix(A.g,B.g,k),intro=calm?1:Math.min(1,(now-born)/1700),drop=1-(1-Math.pow(1-intro,4));
+ layers.forEach((l,n)=>{l.position.y=(1-n)*gap+Math.sin(t*.9+n*1.7)*.12+drop*(9+n*5);l.rotation.y=drop*(1.4-n*.5)});
+ const fy=f=>f<0?1.15:(1-f)*gap+.9;tgt.set(0,mix(fy(A.f),fy(B.f),k),0);
+ const far=Math.max(1,1.05/cam.aspect),d=mix(A.d,B.d,k)*far,a=mix(A.a,B.a,k)+sx*.5+Math.sin(t*.16)*.07;cam.position.set(Math.sin(a)*d,tgt.y+mix(A.h,B.h,k)*far-sy*3,Math.cos(a)*d);cam.lookAt(tgt);glowL.position.set(0,tgt.y+2.2,0);
+ let beat=0;if(playing&&ana){ana.getByteFrequencyData(bins);beat=bins[1]/255}level=beat;
+ for(let n=0;n<N*M;n++){const x=n%N,z=n/N|0,w=.5+.5*Math.sin(t*1.8+x*.62+z*.9),v=playing?bins[1+x*2+z]/255:0,h=.18+(playing?v*1.55+w*.25:w*1.05);dm.position.set(-2.55+x*.464,.11+h/2,-1.55+z*.46);dm.scale.set(1,h,1);dm.updateMatrix();bars.setMatrixAt(n,dm.matrix)}bars.instanceMatrix.needsUpdate=true;
+ panel.position.y=2.75+Math.sin(t*1.1)*.1;chip.scale.setScalar(1+beat*.1);cg.material.opacity=.45+.18*Math.sin(t*2)+beat*.4;
+ pulses.forEach(s=>{const u=(t*.42+s.userData.o)%1;s.position.copy(s.userData.c.getPoint(u));s.position.y=.15;s.material.opacity=Math.sin(u*Math.PI)});
+ drums.forEach((g,n)=>g.position.y=Math.max(0,Math.sin(t*1.5+n*.8))*.16+beat*.12*(n%2));
+ const q=stream.geometry.attributes.position;for(let n=0;n<220;n++)q.setY(n,((seeds[n]+t*(.05+seeds[n]*.05))%1-.5)*gap*2);q.needsUpdate=true;stream.material.opacity=.95*(1-drop);
+ sky.rotation.y=t*.02;sky.position.y=tgt.y*.5;
+ R.render(scene,cam);view.classList.add('on');
+ if(seen&&!calm&&!document.hidden)raf=requestAnimationFrame(frame)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+new ResizeObserver(size).observe(view);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(top);
+document.addEventListener('visibilitychange',wake);
+addEventListener('scroll',()=>{if(calm&&seen)wake()},{passive:true});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);seen=false;view.classList.remove('on')});
+}catch(e){addEventListener('scroll',where,{passive:true})}
+}
+
+</script>
+<style>
+#cb{position:fixed;right:22px;bottom:22px;z-index:12;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 24px 0 20px;border:0;border-radius:99px;background:var(--l);color:#0a0f06;font-weight:600;box-shadow:0 0 34px #c8ff4d66,0 8px 26px #000a;transition:transform .2s}
+#cb:hover{transform:translateY(-3px)}
+#cb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cp{position:fixed;right:22px;bottom:94px;z-index:13;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100vh - 130px));height:min(590px,calc(100dvh - 130px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #c8ff4d77;border-radius:24px;background:#0b110b;box-shadow:0 0 70px #c8ff4d2e,0 20px 60px #000c}
+#cp[hidden]{display:none}
+#cp:not([hidden]){animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{transform:translateY(24px) scale(.95)}}
+.ct{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 18px;border-bottom:1px solid var(--ln);background:var(--p2)}
+.ct i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--k);border:1px solid #c8ff4d77;color:var(--l);font:700 16px 'JetBrains Mono',monospace}
+.ct div{flex:1;line-height:1.3;font-weight:600}.ct small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ct button{width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:26px;line-height:1;color:var(--soft)}.ct button:hover{color:var(--l)}
+#cl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 15px;border-radius:18px 18px 18px 5px;background:var(--p2);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--l);color:#0a0f06}
+.m.w{display:flex;gap:5px;padding:16px}.m.w b{width:7px;height:7px;border-radius:9px;background:var(--l);animation:wt .8s infinite alternate}.m.w b:nth-child(2){animation-delay:.2s}.m.w b:nth-child(3){animation-delay:.4s}@keyframes wt{to{opacity:.2;transform:translateY(-4px)}}
+#cq{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+#cq button,#cq a{min-height:44px;display:inline-flex;align-items:center;padding:0 15px;border:1px solid #c8ff4d77;border-radius:99px;background:#c8ff4d12;font-size:14px;text-decoration:none}
+#cq button:hover,#cq a:hover{background:#c8ff4d2b}
+#cq a.wa{background:var(--l);color:#0a0f06;font-weight:600}
+#cf{display:flex;gap:8px;padding:12px;margin:0;border:0;border-top:1px solid var(--ln);border-radius:0;background:var(--p2);animation:none;transform:none}
+#cf input{flex:1;margin:0;min-height:48px;padding:0 15px;border-radius:99px}
+#cf button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--l);color:#0a0f06;font-size:21px;font-weight:700}
+@media(max-width:560px){#cb{right:14px;bottom:14px;min-height:54px;padding:0 15px}#cb span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#cp{right:12px;bottom:78px;height:min(560px,calc(100dvh - 176px))}}
+</style>
+<button id="cb" aria-expanded="false" aria-controls="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM9 10.500h.01M12 10.500h.01M15 10.500h.01"/></svg><span>Ask us</span></button>
+<section id="cp" role="dialog" aria-label="Chat with the Dev2x Labs assistant" hidden>
+  <div class="ct"><i aria-hidden="true">2x_</i><div>Dev2x assistant<small>Automatic answers. A person replies on WhatsApp.</small></div><button id="cx" aria-label="Close chat">&times;</button></div>
+  <div id="cl" role="log" aria-live="polite"></div>
+  <div id="cq"></div>
+  <form id="cf" autocomplete="off"><input id="chat-text" aria-label="Your message" placeholder="Ask a question" maxlength="400"><button aria-label="Send">&uarr;</button></form>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),WA='https://wa.me/94766995136',log=$('cl'),quick=$('cq');
+// Edit answers here. k = words that trigger it (the start of a word is enough), a = answer, q = buttons shown after it.
+const ANSWERS=[
+{k:['price','cost','how much','budget','quote','charge','fee','rate','expensive','cheap','kiyada','gana'],a:'It depends on the size of the work, so we do not guess a number here. Tell us what you need and you get a written scope and price before anything starts.',q:['Start a project','How do you work?']},
+{k:['how long','time','when','deadline','fast','quick','week','month','days','duration'],a:'That depends on how many screens and rules the software needs. We build in small parts, so you see and test pieces early. Send us the details and we will tell you what is realistic before you decide.',q:['Start a project','How do you work?']},
+{k:['website','web site','site','landing','homepage','online presence'],a:'Yes, we build websites. They load fast, work on every phone and make it easy to call, visit or order. We can also set up the domain, hosting and SSL.',q:['How much does it cost?','Start a project']},
+{k:['system','app','software','dashboard','portal','staff','employee','booking','approval','report','inventory','stock','excel','spreadsheet','automat','erp','crm','hr'],a:'That is the main thing we do. We turn paper, WhatsApp messages and spreadsheets into one system: bookings, approvals, staff ratings, checklists and reports. Each person sees only what their role allows.',q:['How much does it cost?','Start a project']},
+{b:2,k:['fix','bug','slow','repair','broken','support','maintain','maintenance','old system','error','problem','issue'],a:'We can help with that. Slow reports, old ASP.NET screens or a system whose developer has left: we find the cause, fix it and write down what we changed.',q:['Start a project','Talk to a person']},
+{k:['host','domain','ssl','server','deploy','launch'],a:'We set up the domain, hosting, SSL and deployment, and hand everything over in your name.',q:['Start a project','What do you build?']},
+{k:['api','integrat','connect','link two','sync'],a:'Yes. We connect the tools you already use, so nobody types the same thing twice. Tell us which tools and we will check what is possible.',q:['Start a project','Talk to a person']},
+{k:['technolog','tech','stack','language','angular','asp','c#','.net','sql','typescript','react','php','python'],a:'We mostly work with C#, ASP.NET, Angular, TypeScript, JavaScript and SQL Server, and design screens in Figma. If you need something else, ask us and you will get an honest yes or no.',q:['What do you build?','Start a project']},
+{k:['process','how do you work','how you work','steps','start work','begin'],a:'Four steps:\n1. Talk: you explain, we send a written scope and price.\n2. Design: you see the screens before any code.\n3. Build: small parts, and you test each one.\n4. Launch and support: we go live and train your staff.',q:['Start a project','How much does it cost?']},
+{k:['portfolio','example','previous','past work','clients','projects','experience','sample','work done'],a:'Dev2x Labs is a new company, so this site does not list client projects yet. Ask on WhatsApp about the developer\'s background and we will tell you directly.',q:['Talk to a person','What do you build?']},
+{k:['where','location','address','sri lanka','country','abroad','remote','office','colombo','gampaha'],a:'We are based in Sri Lanka and work online with clients anywhere.',q:['What do you build?','Talk to a person']},
+{k:['name','mean','dev2x','2x','who are you','about','company'],a:'Dev2x Labs is a software studio in Sri Lanka. Dev stands for development and 2x is about making your work move faster. Build it. Double it.',q:['What do you build?','Start a project']},
+{k:['contact','phone','call','whatsapp','email','number','person','human','talk to','speak','someone'],a:'You can reach us here:\nWhatsApp and phone: +94 76 699 5136\nEmail: sahanlakshan100@gmail.com',q:['@wa','Start a project']},
+{k:['are you ai','robot','bot','chatgpt','real person'],a:'I am an automatic assistant with prepared answers, not a person. For anything detailed, WhatsApp reaches a real developer.',q:['@wa','What do you build?']},
+{k:['build','service','offer','what do you do','what can you','make','help'],a:'We build:\n- Business systems\n- Websites\n- Web apps and dashboards\n- API connections\nWe also handle hosting, fixes and support. Which one do you need?',q:['A website','A business system','Fix something','How much does it cost?']},
+{k:['thank','thanks','great','perfect','sthuthi','bohoma'],a:'You are welcome. Anything else you would like to know?',q:['What do you build?','Start a project']},
+{k:['hi','hello','hey','good morning','good evening','ayubowan','kohomada'],exact:1,a:'Hello! What would you like to build or fix?',q:['A website','A business system','Fix something','How much does it cost?']}
+];
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const find=t=>{const s=' '+t.toLowerCase().replace(/[?!,]/g,' ')+' ';let best=null,top=0;for(const x of ANSWERS){let n=0;for(const k of x.k)if(new RegExp('[\\s(/]'+esc(k)+(x.exact||k.length<4?'(?=[\\s.])':'')).test(s))n+=k.includes(' ')?3:k.length>5?2:1.5;if(x.exact)n*=.5;n*=x.b||1;if(n>top){top=n;best=x}}return best};
+const say=(t,me)=>{const d=document.createElement('div');d.className='m'+(me?' u':'');d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight};
+const wa=text=>{const a=document.createElement('a');a.className='wa';a.href=WA+(text?'?text='+encodeURIComponent(text):'');a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp';return a};
+const chips=(list,text)=>{quick.replaceChildren(...list.map(c=>{if(c==='@wa')return wa(text);const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>send(c);return b}));log.scrollTop=log.scrollHeight};
+let busy=0;
+const reply=(t,q,text)=>{const w=document.createElement('div');w.className='m w';w.setAttribute('aria-hidden','true');w.innerHTML='<b></b><b></b><b></b>';log.append(w);log.scrollTop=log.scrollHeight;quick.replaceChildren();busy++;setTimeout(()=>{w.remove();busy--;say(t);if(!busy)chips(q,text)},550)};
+// project questions, then a ready WhatsApp message
+let form=null,ready=null;
+const text=d=>`Hi Dev2x Labs, this is ${d.name}.\nBusiness: ${d.biz}\nContact: ${d.contact}\nDetails: ${d.need}`;
+const ASK=[['need','What do you need? One or two lines are enough.'],['biz','What is your business called, or what does it do?'],['name','And your name?'],['contact','What email or phone number can we reach you on?']];
+const send=t=>{t=t.trim();if(!t)return;say(t,true);
+ if(/^(cancel|stop|back)$/i.test(t)&&form){form=null;return reply('No problem, stopped. What else can I help with?',['What do you build?','Talk to a person'])}
+ if(form){form.d[ASK[form.i][0]]=t;form.i++;if(form.i<ASK.length)return reply(ASK[form.i][1],['Cancel']);
+  const d=form.d,m=`Hi Dev2x Labs, this is ${d.name}.\nBusiness: ${d.biz}\nContact: ${d.contact}\nDetails: ${d.need}`;form=null;ready=d;
+  return reply(`Thank you, ${d.name}. Your message is ready:\n\n${m}\n\nNothing has been sent yet. How would you like to send it?`,['Send by email','@wa','Start again'],m)}
+ if(t==='Send by email'&&ready){const d=ready;ready=null;say('Sending...');quick.replaceChildren();const mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact)?{email:d.contact}:{phone:d.contact};
+  sendEnquiry({name:d.name,...mail,business:d.biz,message:d.need,source:'Chatbot'}).then(()=>reply('Your enquiry was sent to our email. You can also send it on WhatsApp for a faster reply.',['@wa','What do you build?'],text(d)),()=>reply('The email could not be sent. Please use WhatsApp, your message is ready there.',['@wa'],text(d)));return}
+ if(/^(start a project|start again)$/i.test(t)||/\b(i want|i need|we need|we want|looking for)\b/i.test(t)){form={i:0,d:{}};if(!/^start/i.test(t)){form.d.need=t;form.i=1;return reply('Sounds good. '+ASK[1][1],['Cancel'])}return reply(ASK[0][1],['Cancel'])}
+ if(/[\u0D80-\u0DFF]/.test(t))return reply('I can only answer in English, but you can write to us in Sinhala on WhatsApp.',['@wa','What do you build?'],t);
+ const x=find(t);x?reply(x.a,x.q):reply('I do not have a prepared answer for that. A developer can answer it on WhatsApp, and your question is already written in the message.',['@wa','What do you build?','Start a project'],'Hi Dev2x Labs, I have a question: '+t)};
+const open=o=>{$('cp').hidden=!o;$('cb').setAttribute('aria-expanded',o);if(o){if(!log.children.length){say('Hello! I can tell you what we build, how we work and how to get a price.');chips(['What do you build?','How much does it cost?','How do you work?','Start a project'])}if(matchMedia('(hover:hover)').matches)$('chat-text').focus()}else $('cb').focus()};
+$('cb').onclick=()=>open($('cp').hidden);$('cx').onclick=()=>open(false);
+$('cp').onkeydown=e=>{if(e.key==='Escape')open(false)};
+$('cf').onsubmit=e=>{e.preventDefault();const i=$('chat-text');send(i.value);i.value=''};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
