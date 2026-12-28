@@ -74,7 +74,6 @@ header .in{gap:16px}header nav{margin-right:10px}
 h1 em,.ch h2 em{font-style:normal;color:var(--l);text-shadow:0 0 34px #c8ff4d88}
 .ch h2{font-size:clamp(34px,5vw,62px);max-width:11ch}
 .ch .lead{margin:22px 0 32px;font-size:18px;color:#d3dcd1;max-width:430px}
-#snd2{min-width:190px}
 #cap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;width:max-content;max-width:min(680px,calc(100vw - 28px));padding:13px 24px;border:1px solid #c8ff4d88;border-radius:18px;background:#070a07f2;font-size:clamp(16px,1.700vw,20px);line-height:1.4;font-weight:600;text-align:center;box-shadow:0 0 50px #c8ff4d33}
 #cap[hidden]{display:none}
 .dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
@@ -89,7 +88,7 @@ h1 em,.ch h2 em{font-style:normal;color:var(--l);text-shadow:0 0 34px #c8ff4d88}
 <main>
 <section id="top">
   <div class="view" id="view"><svg id="stack" viewBox="0 0 620 700" aria-hidden="true"></svg><canvas id="gl" role="img" aria-label="A glowing 3D model of a software system with three floating layers: screens, rules and data"></canvas><div class="dots" id="dots" aria-hidden="true"><i class="a"></i><i></i><i></i><i></i></div></div>
-  <div class="ch"><div><h1>Software that makes your business <em>move faster</em></h1><p class="lead">Dev2x Labs builds custom systems, web apps and websites for businesses in Sri Lanka and abroad.</p><div class="row"><a class="btn" href="#contact">Start a project</a><button class="ghost" id="snd2"><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path id="ico" fill="#c8ff4d" d="M0 0l15 8.500-15 8.500z"/></svg><span id="snd2t">Hear our story</span></button></div></div></div>
+  <div class="ch"><div><h1>Software that makes your business <em>move faster</em></h1><p class="lead">Dev2x Labs builds custom systems, web apps and websites for businesses in Sri Lanka and abroad.</p><div class="row"><a class="btn" href="#contact">Start a project</a><a class="ghost" href="#services">See what we build</a></div></div></div>
   <div class="ch"><div><h2>Screens your team <em>likes using</em></h2><p class="lead">Bookings, ratings, approvals and reports on clear pages that work on a computer or a phone.</p></div></div>
   <div class="ch"><div><h2>Rules that <em>catch mistakes</em></h2><p class="lead">Checks, sign-offs and access levels run in the background, so a wrong step stops before it costs you.</p></div></div>
   <div class="ch"><div><h2>Data that is <em>ready to answer</em></h2><p class="lead">One clean record in SQL Server. Ask for last month's report and it is already there.</p><a class="ghost" href="#services">See what we build</a></div></div>
@@ -311,10 +310,11 @@ const build=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();maste
  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.07;lg.gain.value=300;lfo.connect(lg);lg.connect(lp.frequency);lfo.start()};
 const kick=()=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(120,n);o.frequency.exponentialRampToValueAtTime(42,n+.16);g.gain.setValueAtTime(.34,n);g.gain.exponentialRampToValueAtTime(.0001,n+.32);o.connect(g);g.connect(master);o.start(n);o.stop(n+.35)};
 const tick=()=>{if(step%4===0)kick();if([0,3,6,8,11,14].includes(step%16)){const c=chords[chapter];pluck(c[(step*7)%4]*(step%3?4:2),.06,.7)}if(step%16===12)pluck(notes[(step>>2)%6],.05,1.2,'sine');step++};
-const label=()=>{$('snd').setAttribute('aria-pressed',playing);$('sndt').textContent=playing?'Sound on':'Sound off';$('snd2t').textContent=talking?'Stop':'Hear our story';$('ico').setAttribute('d',talking?'M0 1h5v15H0zM10 1h5v15h-5z':'M0 0l15 8.5-15 8.5z')};
+const label=()=>{$('snd').setAttribute('aria-pressed',playing);$('sndt').textContent=playing?'Sound on':'Sound off';$('snd').title=playing?'Turn off the voice and music':'Play our introduction with music'};
 const toggle=async()=>{try{if(!ac)build();if(!playing){await ac.resume();playing=true;setChord();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.55,ac.currentTime,.5);[0,1,2,3,4].forEach(i=>setTimeout(()=>pluck(notes[i],.1,1.1),i*90));clearInterval(timer);timer=setInterval(tick,190)}
  else{playing=false;clearInterval(timer);master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.15)}}catch{playing=false;$('sndt').textContent='No sound here'}label()};
-$('snd').onclick=()=>{disarm();if(playing&&talking)hush();toggle().then(()=>keep(playing?'on':'off'))};
+// one switch for everything: on = voice and music, off = silence
+$('snd').onclick=async()=>{disarm();if(playing){hush();await toggle();keep('off')}else{keep('on');await speak(true)}};
 document.addEventListener('visibilitychange',()=>{if(ac&&playing)document.hidden?ac.suspend():ac.resume()});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,label');if(!b||b.id.startsWith('snd'))return;const i=b.dataset.i;pluck(i?notes[i%6]*(i>15?1:.5):notes[2],.16,.35)});
 document.addEventListener('pointerover',e=>{const c=e.target.closest('.card,.flow li');if(c&&!c.contains(e.relatedTarget))pluck(notes[[...c.parentNode.children].indexOf(c)%6]*.5,.05,.25,'sine')});
@@ -334,16 +334,15 @@ const speak=async auto=>{if(talking){hush();if(playing)vol(.55);return}
  voice=ac.createBufferSource();voice.buffer=voiceBuf;const g=ac.createGain();g.gain.value=1.25;voice.connect(g);g.connect(ana);t0=ac.currentTime+.7;voice.start(t0);
  voice.onended=()=>{hush();if(playing)vol(.55)};
  const follow=()=>{if(me!==run||!talking)return;const t=ac.currentTime-t0,c=cues.filter(q=>t>=q[0]-.05).pop();if(c){tour=c[2];if(cap.textContent!==c[3])cap.textContent=c[3];cap.hidden=t>c[1]+.55}setTimeout(follow,60)};follow()};
-$('snd2').onclick=()=>{disarm();speak()};
 
 // ---------- sound starts by itself; if the browser blocks that, on the first click, tap or key ----------
 const keep=v=>{try{if(v)localStorage.setItem('dev2x-sound',v);return localStorage.getItem('dev2x-sound')}catch{return null}};
 const GO=['pointerup','click','keydown'];let armed=false;
-const first=e=>{if(e.target.closest?.('#snd,#snd2,#cp,#cb,#f')||['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key))return;disarm();if(!talking&&!playing)speak(true)};
+const first=e=>{if(e.target.closest?.('#snd,#cp,#cb,#f')||['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key))return;disarm();if(!talking&&!playing)speak(true)};
 function disarm(){if(!armed)return;armed=false;GO.forEach(n=>removeEventListener(n,first,true));if(!talking)cap.hidden=true}
 const autoStart=async()=>{if(keep()==='off'||playing)return;armed=true;GO.forEach(n=>addEventListener(n,first,true));
  try{if(!ac)build();ac.resume().catch(()=>{});await new Promise(k=>setTimeout(k,900));if(!armed)return;if(ac.state==='running'){disarm();return speak(true)}}catch{}
- if(armed){cap.textContent=matchMedia('(hover:hover)').matches?'Click anywhere to hear our story':'Tap anywhere to hear our story';cap.hidden=false}};
+ if(armed){cap.textContent=matchMedia('(hover:hover)').matches?'Click anywhere for sound':'Tap anywhere for sound';cap.hidden=false}};
 document.hidden?document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoStart()},{once:true}):autoStart();
 
 // ---------- cards tilt towards the pointer ----------
