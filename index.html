@@ -314,7 +314,7 @@ const tick=()=>{if(step%4===0)kick();if([0,3,6,8,11,14].includes(step%16)){const
 const label=()=>{$('snd').setAttribute('aria-pressed',playing);$('sndt').textContent=playing?'Sound on':'Sound off';$('snd2t').textContent=talking?'Stop':'Hear our story';$('ico').setAttribute('d',talking?'M0 1h5v15H0zM10 1h5v15h-5z':'M0 0l15 8.5-15 8.5z')};
 const toggle=async()=>{try{if(!ac)build();if(!playing){await ac.resume();playing=true;setChord();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.55,ac.currentTime,.5);[0,1,2,3,4].forEach(i=>setTimeout(()=>pluck(notes[i],.1,1.1),i*90));clearInterval(timer);timer=setInterval(tick,190)}
  else{playing=false;clearInterval(timer);master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.15)}}catch{playing=false;$('sndt').textContent='No sound here'}label()};
-$('snd').onclick=()=>{if(playing&&talking)hush();toggle()};
+$('snd').onclick=()=>{disarm();if(playing&&talking)hush();toggle().then(()=>keep(playing?'on':'off'))};
 document.addEventListener('visibilitychange',()=>{if(ac&&playing)document.hidden?ac.suspend():ac.resume()});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,label');if(!b||b.id.startsWith('snd'))return;const i=b.dataset.i;pluck(i?notes[i%6]*(i>15?1:.5):notes[2],.16,.35)});
 document.addEventListener('pointerover',e=>{const c=e.target.closest('.card,.flow li');if(c&&!c.contains(e.relatedTarget))pluck(notes[[...c.parentNode.children].indexOf(c)%6]*.5,.05,.25,'sine')});
@@ -327,14 +327,24 @@ const cap=$('cap'),vol=v=>{master.gain.cancelScheduledValues(ac.currentTime);mas
 const hush=()=>{run++;talking=false;tour=null;cap.hidden=true;if(voice){try{voice.onended=null;voice.stop()}catch{}voice=null}label()};
 // opened by double-click there is no server, so the same recording comes from welcome.js
 const story=()=>location.protocol!=='file:'?fetch('welcome.mp3').then(r=>r.arrayBuffer()):new Promise((ok,no)=>{const s=document.createElement('script');s.src='welcome.js';s.onload=()=>ok(Uint8Array.from(atob(self.WELCOME),c=>c.charCodeAt(0)).buffer);s.onerror=no;document.head.append(s)});
-const speak=async()=>{if(talking){hush();if(playing)vol(.55);return}
+const speak=async auto=>{if(talking){hush();if(playing)vol(.55);return}
  if(!playing)await toggle();if(!playing)return;const me=++run;talking=true;label();
  try{voiceBuf=voiceBuf||await ac.decodeAudioData(await story())}catch{hush();cap.textContent='The recording could not load. Please try again.';cap.hidden=false;setTimeout(()=>{if(!talking)cap.hidden=true},4000);return}
- if(me!==run)return;scrollTo({top:0,behavior:calm?'auto':'smooth'});vol(.2);
+ if(me!==run)return;if(!auto)scrollTo({top:0,behavior:calm?'auto':'smooth'});vol(.2);
  voice=ac.createBufferSource();voice.buffer=voiceBuf;const g=ac.createGain();g.gain.value=1.25;voice.connect(g);g.connect(ana);t0=ac.currentTime+.7;voice.start(t0);
  voice.onended=()=>{hush();if(playing)vol(.55)};
  const follow=()=>{if(me!==run||!talking)return;const t=ac.currentTime-t0,c=cues.filter(q=>t>=q[0]-.05).pop();if(c){tour=c[2];if(cap.textContent!==c[3])cap.textContent=c[3];cap.hidden=t>c[1]+.55}setTimeout(follow,60)};follow()};
-$('snd2').onclick=speak;
+$('snd2').onclick=()=>{disarm();speak()};
+
+// ---------- sound starts by itself; if the browser blocks that, on the first click, tap or key ----------
+const keep=v=>{try{if(v)localStorage.setItem('dev2x-sound',v);return localStorage.getItem('dev2x-sound')}catch{return null}};
+const GO=['pointerup','click','keydown'];let armed=false;
+const first=e=>{if(e.target.closest?.('#snd,#snd2,#cp,#cb,#f')||['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key))return;disarm();if(!talking&&!playing)speak(true)};
+function disarm(){if(!armed)return;armed=false;GO.forEach(n=>removeEventListener(n,first,true));if(!talking)cap.hidden=true}
+const autoStart=async()=>{if(keep()==='off'||playing)return;armed=true;GO.forEach(n=>addEventListener(n,first,true));
+ try{if(!ac)build();ac.resume().catch(()=>{});await new Promise(k=>setTimeout(k,900));if(!armed)return;if(ac.state==='running'){disarm();return speak(true)}}catch{}
+ if(armed){cap.textContent=matchMedia('(hover:hover)').matches?'Click anywhere to hear our story':'Tap anywhere to hear our story';cap.hidden=false}};
+document.hidden?document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoStart()},{once:true}):autoStart();
 
 // ---------- cards tilt towards the pointer ----------
 if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.animation='none';c.style.transform=`perspective(800px) rotateX(${-y*9}deg) rotateY(${x*11}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
